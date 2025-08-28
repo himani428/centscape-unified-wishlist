@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "workspaces": ["centscape", "server"],
+  "scripts": {
+    "verify": "npm -w server test && npm -w centscape run typecheck"
+  }
+}

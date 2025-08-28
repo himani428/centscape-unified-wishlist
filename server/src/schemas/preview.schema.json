@@ -1,0 +1,13 @@
+{
+  "$id": "https://example.com/schemas/preview.schema.json",
+  "type": "object",
+  "properties": {
+    "title": { "type": ["string", "null"] },
+    "image": { "type": ["string", "null"], "format": "uri" },
+    "price": { "type": ["string", "null"] },
+    "currency": { "type": ["string", "null"] },
+    "siteName": { "type": ["string", "null"] },
+    "sourceUrl": { "type": "string", "format": "uri" }
+  },
+  "required": ["sourceUrl"]
+}

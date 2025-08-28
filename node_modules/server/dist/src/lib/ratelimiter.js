@@ -1,0 +1,22 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.rateLimiter = rateLimiter;
+function rateLimiter(opts) {
+    const map = new Map();
+    return (req, res, next) => {
+        const ip = req.ip || req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown';
+        const now = Date.now();
+        const entry = map.get(ip) ?? { count: 0, resetAt: now + opts.windowMs };
+        if (now > entry.resetAt) {
+            entry.count = 0;
+            entry.resetAt = now + opts.windowMs;
+        }
+        entry.count++;
+        map.set(ip, entry);
+        if (entry.count > opts.max) {
+            res.status(429).json({ error: 'Rate limit exceeded' });
+            return;
+        }
+        next();
+    };
+}

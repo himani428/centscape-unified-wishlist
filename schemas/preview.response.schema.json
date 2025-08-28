@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "title": { "type": ["string", "null"] },
+    "image": { "type": ["string", "null"], "format": "uri-reference" },
+    "price": { "type": ["string", "null"] },
+    "currency": { "type": ["string", "null"] },
+    "siteName": { "type": ["string", "null"] },
+    "sourceUrl": { "type": "string", "format": "uri" }
+  },
+  "required": ["sourceUrl"],
+  "additionalProperties": false
+}
